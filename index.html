@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<title>Technogym Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f11;--panel:#15181b;--panel2:#1d2125;--line:#2b3035;--muted:#929ba4;--text:#f4f6f7;--accent:#d7ff45;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input,select{font:inherit}a{color:inherit}.shell{max-width:1220px;margin:auto;padding:28px 28px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px}
+.brand{display:flex;gap:12px;align-items:center;font:700 17px "Space Grotesk";letter-spacing:.08em}.mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#101113;display:grid;place-items:center;font-weight:900;font-size:20px}
+.nav{display:flex;gap:18px;align-items:center;color:var(--muted);font-size:13px}.nav a{text-decoration:none}.nav a:hover{color:white}
+.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#c7d0d6;font-size:12px}
+.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font:700 clamp(38px,6vw,68px)/.98 "Space Grotesk";letter-spacing:-.055em;margin:15px 0 18px;max-width:680px}
+.hero p{color:var(--muted);max-width:560px;line-height:1.65;margin:0}
+.statbox{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:15px}.stat strong{font:700 29px "Space Grotesk";display:block}.stat span{font-size:11px;color:var(--muted)}
+.searchbar{display:flex;gap:10px;margin:18px 0 14px}.searchwrap{flex:1;position:relative}.searchwrap input{width:100%;background:var(--panel);border:1px solid var(--line);color:white;padding:16px 18px 16px 46px;border-radius:13px;outline:none}.searchwrap input:focus{border-color:var(--accent)}.searchicon{position:absolute;left:16px;top:14px;color:var(--muted)}
+select{background:var(--panel);border:1px solid var(--line);color:white;padding:0 14px;border-radius:13px;min-width:180px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 26px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;border-radius:99px;cursor:pointer;font-size:12px}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#111;font-weight:700}
+.resultshead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 14px}.resultshead h2{font:600 19px "Space Grotesk";margin:0}.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;transition:.18s;cursor:pointer;min-height:145px}.card:hover{border-color:#69727a;transform:translateY(-2px)}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.category{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.tag{font-size:10px;color:#aab3bb;background:var(--panel2);padding:5px 8px;border-radius:99px}.card h3{font:600 17px "Space Grotesk";margin:20px 0 7px}.card p{margin:0;color:var(--muted);font-size:12px}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#aeb6bd;font-size:11px}.arrow{color:var(--accent);font-size:18px}
+.empty{padding:45px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);grid-column:1/-1}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.open{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#171a1d;border:1px solid #343a40;border-radius:22px;padding:25px;box-shadow:0 24px 80px #0009}
+.modalhead{display:flex;justify-content:space-between;gap:15px}.close{border:1px solid var(--line);background:transparent;color:white;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.modal h2{font:700 30px "Space Grotesk";margin:12px 0 5px}.muted{color:var(--muted);font-size:13px}.detailgrid{display:grid;grid-template-columns:1fr 240px;gap:25px;margin-top:22px}.info{display:grid;gap:12px}.infobox{background:var(--panel2);padding:14px;border-radius:12px}.infobox label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}.infobox strong{font-size:13px}.qrbox{background:#fff;color:#111;border-radius:14px;padding:14px;text-align:center;align-self:start}.qrbox img{max-width:100%;height:auto}.qrbox canvas{max-width:100%;height:auto!important}.qrbox small{display:block;margin-top:8px;font-size:10px;color:#555;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:10px;padding:11px 14px;text-decoration:none;cursor:pointer;font-size:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#111;font-weight:700}
+.adminhint{margin-top:30px;padding:16px 18px;border:1px solid #343a40;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.6}.adminhint strong{color:white}
+footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detailgrid{grid-template-columns:1fr 210px}}
+@media(max-width:560px){.shell{padding:18px 15px 45px}.nav a{display:none}.hero{padding:42px 0 25px}.statbox{max-width:340px}.searchbar{flex-direction:column}select{height:48px}.grid{grid-template-columns:1fr}.detailgrid{grid-template-columns:1fr}.qrbox{width:min(260px,100%);justify-self:center}.modal{padding:18px}.top{padding-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">T</div><span>TECHNOGYM LIBRARY</span></div>
+  <nav class="nav"><a href="#library">Bibliothèque</a><a href="#about">À propos</a><span class="pill">ACCÈS PUBLIC</span></nav>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">THE EQUIPMENT INDEX</div><h1>Trouvez votre<br>prochaine machine.</h1><p>Une bibliothèque indépendante pour retrouver rapidement les équipements Technogym, leurs liens et leurs QR codes.</p></div>
+  <div class="statbox"><div class="stat"><strong id="totalCount">—</strong><span>FICHES RÉFÉRENCÉES</span></div><div class="stat"><strong>07</strong><span>GRANDES CATÉGORIES</span></div></div>
+</section>
+<section id="library">
+  <div class="searchbar"><div class="searchwrap"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="Rechercher un exercice, une machine, une gamme…"></div><select id="range"><option value="">Toutes les gammes</option><option>Pure</option><option>Selection</option><option>ELTP</option><option>Autre</option></select></div>
+  <div class="filters" id="filters"></div>
+  <div class="resultshead"><h2>Explorer la bibliothèque</h2><span class="count" id="resultCount"></span></div>
+  <div class="grid" id="cards"></div>
+</section>
+<div class="adminhint" id="about"><strong>À propos de ce site</strong><br>Je ne suis pas Technogym et ce site n’a aucun lien officiel avec la marque. Je fais ça uniquement pour aider, afin de mieux répertorier les exercices, notamment ceux dont le QR code sur la machine est manquant ou illisible.<br>S’il y a des choses à ajouter, envoyez-moi un e-mail à <a href="mailto:ilyansimohammed@gmail.com">ilyansimohammed@gmail.com</a>.</div>
+<footer><span>TECHNOGYM LIBRARY · Projet indépendant</span><span>Les marques et équipements appartiennent à leurs propriétaires respectifs.</span></footer>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal">
+  <div class="modalhead"><div><div class="eyebrow" id="detailCategory"></div><h2 id="detailName"></h2><div class="muted" id="detailRange"></div></div><button class="close" id="close" aria-label="Fermer">×</button></div>
+  <div class="detailgrid"><div class="info">
+    <div class="infobox"><label>Muscles principaux</label><strong id="primary">À compléter</strong></div>
+    <div class="infobox"><label>Muscles secondaires</label><strong id="secondary">À compléter</strong></div>
+    <div class="infobox"><label>Description</label><strong id="description">Fiche descriptive à enrichir après vérification de la machine exacte.</strong></div>
+    <div class="infobox"><label>Lien Technogym</label><strong id="detailUrl" style="overflow-wrap:anywhere"></strong></div>
+  </div><div class="qrbox" id="qrbox"><div id="qrcode"></div><small id="qrCaption"></small></div></div>
+  <div class="actions"><a class="btn primary" id="openLink" target="_blank" rel="noopener">Ouvrir le lien Technogym ↗</a><button class="btn" id="downloadQR">Télécharger le QR code</button></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const exercises = [
+  {
+    "id": "tg-001",
+    "name": "Leg Press",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/leg_press",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-002",
+    "name": "Linear Leg Press",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/linear_leg_press",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-003",
+    "name": "Hack Squat",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/hack_squat",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-004",
+    "name": "Rear Kick",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/rear_kick",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-005",
+    "name": "Belt Squat",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/belt_squat",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-006",
+    "name": "Leg Curl",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/leg_curl",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-007",
+    "name": "Leg Extension (Selection)",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/leg_extension",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-008",
+    "name": "Calf",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/calf",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-009",
+    "name": "Seated Calf",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/seated_calf",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-010",
+    "name": "Hip Thrust",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/hip_thrust",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-011",
+    "name": "Leg Extension (Pure)",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/leg_extension",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-012",
+    "name": "Leg Press (Selection)",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/leg_press",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-013",
+    "name": "Chest Press",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/chest_press",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-014",
+    "name": "Chest Press (Pure)",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/chest_press",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-015",
+    "name": "Chest Press (Selection)",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/sel/chest_press",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-016",
+    "name": "Olympic Flat Bench",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/olympic_flat_bench",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-017",
+    "name": "Olympic Incline Bench",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/olympic_incline_bench",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-018",
+    "name": "Olympic Decline Bench",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/olympic_decline_bench",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-019",
+    "name": "Pullover",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/pullover",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-020",
+    "name": "Pectoral (Selection)",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/sel/pectoral",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-021",
+    "name": "Dual Pectoral",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/sel/dual_pectoral",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-022",
+    "name": "Wide Chest Press",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pure/wide_chest_press",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-023",
+    "name": "Pulldown",
+    "category": "Dos",
+    "url": "http://s.technogym.com/pure/pulldown",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-024",
+    "name": "Low Row (Pure)",
+    "category": "Dos",
+    "url": "http://s.technogym.com/pure/low_row",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-025",
+    "name": "Low Row (Selection)",
+    "category": "Dos",
+    "url": "http://s.technogym.com/sel/low_row",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-026",
+    "name": "Row",
+    "category": "Dos",
+    "url": "http://s.technogym.com/pure/row",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-027",
+    "name": "T-Row Bar",
+    "category": "Dos",
+    "url": "http://s.technogym.com/pure/t-row_bar",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-028",
+    "name": "Ercolina",
+    "category": "Dos",
+    "url": "http://s.technogym.com/ercolina",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-029",
+    "name": "Ercolina Rehab",
+    "category": "Dos",
+    "url": "http://s.technogym.com/ercolina_rehab",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-030",
+    "name": "Dual Reverse Fly",
+    "category": "Dos",
+    "url": "http://s.technogym.com/sel/dual_reversfly",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-031",
+    "name": "Biceps Curl",
+    "category": "Bras",
+    "url": "http://s.technogym.com/pure/biceps",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-032",
+    "name": "Scott Bench",
+    "category": "Bras",
+    "url": "http://s.technogym.com/pure/scott_bench",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-033",
+    "name": "Seated Dip",
+    "category": "Bras",
+    "url": "http://s.technogym.com/pure/seated_dip",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-034",
+    "name": "Dips",
+    "category": "Bras",
+    "url": "http://s.technogym.com/dips",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-035",
+    "name": "Chin Up",
+    "category": "Bras",
+    "url": "http://s.technogym.com/chin_up",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-036",
+    "name": "Easy Chin Dip",
+    "category": "Bras",
+    "url": "http://s.technogym.com/easy_chin_dip",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-037",
+    "name": "Easy Chin Dip (ELTP)",
+    "category": "Bras",
+    "url": "http://s.technogym.com/eltp/easy_chin_dip",
+    "range": "ELTP",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-038",
+    "name": "Leg Raise Dip",
+    "category": "Bras",
+    "url": "http://s.technogym.com/leg_raise_dip",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-039",
+    "name": "GHD",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/pure/ghd",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-040",
+    "name": "Lower Back Bench (Pure)",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/pure/lower_back_bench",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-041",
+    "name": "Lower Back Bench",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/lower_back_bench",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-042",
+    "name": "Crunch Bench",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/crunch_bench",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-043",
+    "name": "Ab Crunch Bench",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/ab_crunch_bench",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-044",
+    "name": "Adjustable Bench",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/adjustable_bench",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-045",
+    "name": "Barbell",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/barbell",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-046",
+    "name": "Dumbbells",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/dumbbells",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-047",
+    "name": "Kettlebell",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/kettlebell",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-048",
+    "name": "Universal Storage Rack",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/racks/universal_storage",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-049",
+    "name": "Pulley",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/pulley",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-050",
+    "name": "Multipower",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/multipower",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-051",
+    "name": "Multipower (Selection)",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/sel/multipower",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-052",
+    "name": "Olympic Half Rack",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/olympic_half_rack",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-053",
+    "name": "Crossover Cables",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/crossover_cables",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-054",
+    "name": "Bodyweight",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/bodyweight",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-055",
+    "name": "Dual Adjustable Pulley Upper Body",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/eltp/dap",
+    "range": "ELTP",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-056",
+    "name": "Multipower (ELTP)",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/eltp/multipower",
+    "range": "ELTP",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-057",
+    "name": "Chin Up (ELTP)",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/eltp/chin_up",
+    "range": "ELTP",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-058",
+    "name": "Upper Back",
+    "category": "Dos",
+    "url": "http://s.technogym.com/sel/upper_back",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-059",
+    "name": "Press Overheadpress",
+    "category": "Épaules",
+    "url": "http://s.technogym.com/press_overheadpress",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-060",
+    "name": "Highpull Lowpull",
+    "category": "Dos",
+    "url": "http://s.technogym.com/highpull_lowpull",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-061",
+    "name": "Core Legext Legcurl",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/core_legext_legcurl",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-062",
+    "name": "Legpress Calf",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/legpress_calf",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-063",
+    "name": "Multipower (bis)",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/eltp/multipower",
+    "range": "ELTP",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "image",
+    "qrImage": "assets/multipower-bis-original.webp"
+  },
+  {
+    "id": "tg-064",
+    "name": "Skilltool",
+    "category": "Accessoires et fonctionnels",
+    "url": "http://s.technogym.com/skilltools/kit",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-065",
+    "name": "Core",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/core",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-066",
+    "name": "Standing Abductor",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/standing_abductor",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-067",
+    "name": "Rotary Torso (V line)",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/sel/rotary_torso",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-068",
+    "name": "Total Abdominal",
+    "category": "Tronc et abdominaux",
+    "url": "http://s.technogym.com/sel/total_abdominal",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-069",
+    "name": "Pectoral",
+    "category": "Pectoraux",
+    "url": "http://s.technogym.com/pectoral",
+    "range": "Autre",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-070",
+    "name": "Shoulder Press (Selection)",
+    "category": "Épaules",
+    "url": "http://s.technogym.com/sel/shoulder_press",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-071",
+    "name": "Shoulder Press (Pure)",
+    "category": "Épaules",
+    "url": "http://s.technogym.com/pure/shoulder_press",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-072",
+    "name": "Vertical Traction",
+    "category": "Dos",
+    "url": "http://s.technogym.com/sel/vertical_traction",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-073",
+    "name": "Prone Leg Curl",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/prone_leg_curl",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-074",
+    "name": "Adductor",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/adductor",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-075",
+    "name": "Standing Leg Curl",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/pure/standing_leg_curl",
+    "range": "Pure",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-076",
+    "name": "Abductor",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/abductor",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  },
+  {
+    "id": "tg-077",
+    "name": "Multi Hip",
+    "category": "Membres inférieurs",
+    "url": "http://s.technogym.com/sel/multi_hip",
+    "range": "Selection",
+    "primary": "",
+    "secondary": "",
+    "description": "",
+    "qrType": "generated",
+    "qrImage": ""
+  }
+];
+const categories = ["Tous","Membres inférieurs","Pectoraux","Dos","Bras","Tronc et abdominaux","Épaules","Accessoires et fonctionnels"];
+let activeCategory="Tous", current=null;
+const $=s=>document.querySelector(s);
+$("#totalCount").textContent=exercises.length;
+$("#filters").innerHTML=categories.map(c=>`<button class="filter ${c==="Tous"?"active":""}" data-cat="${c}">${c}</button>`).join("");
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#search").addEventListener("input",render);$("#range").addEventListener("change",render);
+function render(){
+ const q=$("#search").value.trim().toLowerCase(), r=$("#range").value;
+ const found=exercises.filter(x=>(activeCategory==="Tous"||x.category===activeCategory)&&(!r||x.range===r)&&(!q||[x.name,x.category,x.range,x.url].join(" ").toLowerCase().includes(q)));
+ $("#resultCount").textContent=`${found.length} résultat${found.length>1?"s":""}`;
+ $("#cards").innerHTML=found.length?found.map(x=>`<article class="card" data-id="${x.id}"><div class="cardtop"><span class="category">${x.category}</span><span class="tag">${x.range}</span></div><h3>${escapeHtml(x.name)}</h3><p>${x.qrType==="image"?"QR code original fourni":"QR code généré depuis le lien"}</p><div class="cardfoot"><span>Consulter la fiche</span><span class="arrow">↗</span></div></article>`).join(""):`<div class="empty">Aucun exercice ne correspond à cette recherche.</div>`;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#cards").addEventListener("click",e=>{const card=e.target.closest(".card");if(card)openDetail(card.dataset.id)});
+function openDetail(id){
+ current=exercises.find(x=>x.id===id);if(!current)return;
+ $("#detailCategory").textContent=current.category;$("#detailName").textContent=current.name;$("#detailRange").textContent="Gamme · "+current.range;
+ $("#primary").textContent=current.primary||"À compléter";$("#secondary").textContent=current.secondary||"À compléter";$("#description").textContent=current.description||"Fiche descriptive à enrichir après vérification de la machine exacte.";
+ $("#detailUrl").textContent=current.url;$("#openLink").href=current.url;$("#qrCaption").textContent=current.url;
+ const qr=$("#qrcode");qr.innerHTML="";
+ if(current.qrType==="image"){
+   const img=document.createElement("img");img.src=current.qrImage;img.alt="QR code original Multipower (bis)";img.style.width="190px";img.style.height="auto";qr.appendChild(img);$("#downloadQR").style.display="none";
+ }else{
+   $("#downloadQR").style.display="inline-block";
+   if(window.QRCode){new QRCode(qr,{text:current.url,width:190,height:190,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});}
+   else{qr.innerHTML="<p style='color:#111;font-size:12px'>Connexion nécessaire pour charger le générateur QR.</p>";}
+ }
+ $("#overlay").classList.add("open");
+}
+function closeModal(){$("#overlay").classList.remove("open")}
+$("#close").onclick=closeModal;$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("#downloadQR").onclick=()=>{const canvas=$("#qrcode canvas");if(!canvas||!current)return;const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=current.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-technogym-qr.png";a.click()};
+render();
+</script>
+</body></html>
